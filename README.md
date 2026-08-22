@@ -20,5 +20,3 @@ Five geometric transformations are used for robustness evaluation:
 
 The augmentation code is available in [augmentation.py](./augmentation.py).
 
-* This demo can be easily used by running the 'augmentation.py' file.
-  
