@@ -1,6 +1,6 @@
 # DG-CCD: A Density Gradient-Based Cognitive Contour Detector for Sparse-Structured Objects
 
-This paper proposes a novel density-gradient-based method for detecting cognitive contours of sparse-structured objects, which can effectively handle complex topological scenarios involving both outer and inner contours and multiple coexisting objects. Additionally, a new image dataset, named SPOCS, is constructed for evaluating cognitive contour detection performance in these challenging scenarios. Here are the SPOCS dataset and the augmentation code used in this paper. The complete DG-CCD implementation will be made available upon publication.
+This paper proposes a novel density-gradient-based method for detecting cognitive contour of sparse-structured objects, which can effectively handle complex topological scenarios involving both outer and inner contours and multiple coexisting objects. Additionally, a new image dataset, named SPOCS, is constructed for evaluating cognitive contour detection performance in these challenging scenarios. Here are the SPOCS dataset and the augmentation code used in this paper. The complete DG-CCD implementation will be made available upon publication.
 
 ### Dataset
 
