@@ -1,2 +1,24 @@
-# DG-CCD
-A Density-Gradient-Based Cognitive Contour Detector for Sparse-Structured Objects
+# DG-CCD: A Density Gradient-Based Cognitive Contour Detector for Sparse-Structured Objects
+
+This paper proposes a novel density-gradient-based method for detecting cognitive contour of sparse-structured objects. Code will be made available upon publication.
+
+### Dataset
+
+A new image dataset, named SPOCS, is constructed in this paper for evaluating cognitive contour detection in complex topological scenarios. The dataset contains two challenging scenarios: sparse-structured objects with both outer and inner contours, and scenes with multiple coexisting objects.
+
+Download the SPOCS dataset from [BaiDuNetdisk](https://pan.baidu.com/s/1RTZd4dZ9KbkDAQhOQqWbTg?pwd=wang) or [Google Drive](https://drive.google.com/file/d/1lS7XspbO7c7_2y5_dfXo5fM0g_lWSJY9/view?usp=sharing).
+
+### Geometric Transformations
+
+Five geometric transformations are used for robustness evaluation:
+
+- **Rotation:** The rotation angle θ is sampled from [-180°, 180°] with an interval of 20°, excluding 0°.
+- **Uniform scaling:** The same scaling factor is used in the horizontal and vertical directions, i.e., sx = sy. The scaling factor is sampled from [0.5, 2.0] with an interval of 0.1, excluding 1.0.
+- **Non-uniform scaling:** sx and sy are independently sampled from [0.7, 1.5] with an interval of 0.1, excluding the cases where sx = sy.
+- **Combined transformation:** Rotation is first performed with θ ∈ [-45°, 45°] at an interval of 15°, excluding 0°; uniform or non-uniform scaling is then applied with sx, sy ∈ [0.8, 1.2] at an interval of 0.1.
+- **Shearing:** The horizontal and vertical shearing factors hx and hy are sampled from (0, 0.4] with an interval of 0.05.
+
+The augmentation code is available in [augmentation.py](./augmentation.py).
+
+* This demo can be easily used by running the 'augmentation.py' file.
+  
