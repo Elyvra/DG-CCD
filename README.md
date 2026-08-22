@@ -6,7 +6,7 @@ This paper proposes a novel density-gradient-based method for detecting cognitiv
 
 A new image dataset, named SPOCS, is constructed in this paper for evaluating cognitive contour detection in complex topological scenarios. The dataset contains two challenging scenarios: sparse-structured objects with both outer and inner contours, and scenes with multiple coexisting objects.
 
-Download the SPOCS dataset from [BaiDuNetdisk](https://pan.baidu.com/s/1RTZd4dZ9KbkDAQhOQqWbTg?pwd=wang) or [Google Drive](https://drive.google.com/file/d/1lS7XspbO7c7_2y5_dfXo5fM0g_lWSJY9/view?usp=sharing).
+Download the SPOCS dataset from [BaiDuNetdisk](https://pan.baidu.com/s/1RTZd4dZ9KbkDAQhOQqWbTg?pwd=wang) or [Google Drive](https://drive.google.com/file/d/1eYzXQR8gnut6ZCfR00nkIkUsxd5vUt52/view?usp=sharing).
 
 ### Geometric Transformations
 
