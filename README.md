@@ -5,6 +5,7 @@ This paper proposes a novel density-gradient-based method for detecting cognitiv
 ### Dataset
 
 The SPOCS dataset consists of real-world multi-object scenes collected from online sources and sparsified images generated from MSRA10K. For the latter, points are sampled according to gray-level variations in the source images, with the radius of each point fixed at 0.5 pixels.
+
 The main challenge lies in establishing the ground truth for each test image. For real-world multi-object scenes collected from online sources, we manually annotated the cognitive contours of sparse-structured objects with significant effort and workforce. For sparsified images generated from MSRA10K, we directly extracted the boundaries of the corresponding original shapes to define the ground truth.
 
 Download the SPOCS dataset from [BaiDuNetdisk](https://pan.baidu.com/s/1RTZd4dZ9KbkDAQhOQqWbTg?pwd=wang) or [Google Drive](https://drive.google.com/file/d/1eYzXQR8gnut6ZCfR00nkIkUsxd5vUt52/view?usp=sharing).
