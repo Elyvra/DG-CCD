@@ -8,7 +8,7 @@ The SPOCS dataset consists of real-world multi-object scenes collected from onli
 
 The main challenge lies in establishing the ground truth for each test image. For real-world multi-object scenes collected from online sources, we manually annotated the cognitive contours of sparse-structured objects with significant effort and workforce. For sparsified images generated from MSRA10K, we directly extracted the boundaries of the corresponding original shapes to define the ground truth.
 
-Download the SPOCS dataset from [BaiDuNetdisk](https://pan.baidu.com/s/1RTZd4dZ9KbkDAQhOQqWbTg?pwd=wang) or [Google Drive](https://drive.google.com/file/d/1eYzXQR8gnut6ZCfR00nkIkUsxd5vUt52/view?usp=sharing).
+Download the SPOCS dataset from [Google Drive](https://drive.google.com/file/d/1eYzXQR8gnut6ZCfR00nkIkUsxd5vUt52/view?usp=sharing).
 
 ### Robustness Evaluation
 
