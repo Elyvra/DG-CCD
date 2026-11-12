@@ -4,9 +4,9 @@ This paper proposes a novel density-gradient-based method for detecting cognitiv
 
 ### Dataset
 
-The SPOCS dataset consists of real-world multi-object scenes collected from online sources and sparsified images generated from MSRA10K. For the latter, points are sampled according to gray-level variations in the source images, with the radius of each point fixed at 0.5 pixels.
+The SPOCS dataset consists of real-world multi-object scenes collected from online sources and sparsified images generated from MSRA10K. For the latter, points are sampled according to gray-level variations in the source images, using a fixed sampling radius of 0.5 pixels.
 
-The main challenge lies in establishing the ground truth for each test image. For real-world multi-object scenes collected from online sources, we manually annotated the cognitive contours of sparse-structured objects with significant effort and workforce. For sparsified images generated from MSRA10K, we directly extracted the boundaries of the corresponding original shapes to define the ground truth.
+The main challenge lies in establishing the ground truth for each test image. For real-world multi-object scenes collected from online sources, we manually annotated the cognitive contours of sparse-structured objects, a process requiring considerable human effort and time. Specifically, two trained annotators independently labeled all samples using polygon masks on the Label Studio platform (https://labelstud.io/). They followed unified Gestalt-based perceptual grouping guidelines and delineated the overall Gestalt shapes without consulting one another. Annotation consistency was assessed using region IoU and contour F-score, with a spatial matching tolerance of 0.0075 times the image diagonal. Regions with high agreement were consolidated, while discrepant contours were reviewed and adjudicated by a third senior researcher. The consolidated masks were subsequently converted into contour maps and refined through morphological thinning to obtain clean, single-pixel-wide ground-truth contours. For sparsified images generated from MSRA10K, we directly extracted the boundaries of the corresponding original object shapes to define the ground truth.
 
 Download the SPOCS dataset from [Google Drive](https://drive.google.com/file/d/1eYzXQR8gnut6ZCfR00nkIkUsxd5vUt52/view?usp=sharing).
 
