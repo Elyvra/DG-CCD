@@ -1,24 +1,59 @@
 # DG-CCD: A Density Gradient-Based Cognitive Contour Detector for Sparse-Structured Objects
 
-This paper proposes a novel density-gradient-based method for detecting cognitive contours of sparse-structured objects, which can effectively handle complex topological scenarios involving both outer and inner contours and multiple coexisting objects. Additionally, a new image dataset, named SPOCS, is constructed for evaluating cognitive contour detection performance in these challenging scenarios. Here are the SPOCS dataset and the augmentation code used in this paper. The complete DG-CCD implementation will be made available upon publication.
+This paper proposes a novel density-gradient-based cognitive contour detector (DG-CCD) for sparse-structured objects. By characterizing the spatial density variations of structural units, the proposed method effectively handles complex topological scenarios involving both outer and inner contours of individual objects and multiple coexisting objects. Additionally, a new dataset, named Sparse-Structured Objects in Complex Scenarios (SPOCS), is constructed to facilitate the evaluation of cognitive contour detection in these challenging scenarios.
 
-### Dataset
+This repository provides the SPOCS dataset, the corresponding ground-truth contour maps, and the data augmentation code used in this paper. The complete DG-CCD implementation will be made available upon publication.
 
-The SPOCS dataset consists of real-world images collected from online sources and processed images derived from MSRA10K, covering both complex sparse-structured objects with outer and inner contours and scenes containing multiple coexisting objects. For the processed MSRA10K images, points are sampled according to gray-level variations in the original images using a fixed sampling radius of 0.5 pixels.
+## SPOCS Dataset
 
-Establishing reliable ground truth for each test image is a key challenge. For real-world images collected from online sources, manual annotation of cognitive contours requires substantial time and effort. Specifically, annotations are conducted on the open-source data labeling platform Label Studio (https://labelstud.io/), which supports interactive polygon annotation. Our annotation follows a "coarse-to-fine" recognition and localization mechanism based on dynamic visual scale adjustments, achieved by repeatedly zooming in and out of the images on the platform: zooming out provides a high-level view to perceive overall Gestalt grouping trends (proximity, continuity, similarity, and closure), covering both outer contours and inner enclosed regions, whereas zooming in enables fine-scale inspection to place polygon vertices accurately along the object. For samples with clear and consistent structural trends, polygon vertices are placed directly along the perceived contour trajectory; for ambiguous samples with unclear local trends (such as narrow gaps or concavities), multiple candidate contours are annotated to reflect alternative interpretations, and the final ground truth is determined via collective discussion against the original images. Through iterative multi-scale zooming and point-by-point refinement, the platform exports precise polygon coordinates in JSON format, which are then rasterized and refined via morphological thinning to obtain single-pixel-wide ground-truth contours. For the MSRA10K images, ground-truth contours are directly extracted from the boundaries of the original object masks to avoid manual subjectivity.
+### Dataset Overview
 
-Download the SPOCS dataset from [Google Drive](https://drive.google.com/file/d/1eYzXQR8gnut6ZCfR00nkIkUsxd5vUt52/view?usp=sharing).
+The SPOCS dataset is specifically developed to extend the evaluation of cognitive contour detection beyond the outer contours of individual sparse-structured objects. It consists of 74 original images covering two challenging scenarios:
 
-### Robustness Evaluation
+| Category | Description | Number of Images |
+| :--- | :--- | :---: |
+| SPOCS-C1 | Complex sparse-structured objects with both outer and inner contours | 43 |
+| SPOCS-C2 | Scenes containing multiple coexisting sparse-structured objects | 31 |
+| **Total** | | **74** |
 
-Five geometric transformations are used for robustness evaluation:
+### Dataset Construction
+
+The images are primarily collected from the Internet, depicting various real-world scenarios, such as animal flocks, unmanned aerial vehicle (UAV) swarms, and street-level LED signs.
+
+To further enrich the structural diversity of the dataset, suitable images are also selected from existing edge-detection benchmarks and processed via digital dithering. Specifically, spatial downsampling is combined with error diffusion and stochastic threshold quantization to produce vintage newsprint-like dot-matrix renderings, in which spatially separated structural units collectively convey the original object shapes.
+
+### Ground-Truth Annotation
+
+Establishing reliable ground-truth contours for sparse-structured objects is a key challenge in constructing the SPOCS dataset, since the cognitive contours are collectively formed by spatially separated structural units and may traverse gaps without explicit intensity transitions.
+
+The ground-truth contours were manually annotated by the first author using [Label Studio](https://labelstud.io/), an open-source data labeling platform supporting interactive image segmentation with zoom, pan, and multi-region management. The annotation and quality control procedures are described as follows:
+
+- **Coarse-to-fine localization.** The annotator repeatedly zoomed out to perceive the overall Gestalt shape of each sparse-structured object and zoomed in to inspect local structural details. This process facilitated the identification of perceptually coherent contours based on Gestalt grouping principles, including proximity, continuity, similarity, and closure.
+
+- **Polygon annotation.** Both outer contours and interior structures were manually traced by placing vertices along the perceived contour trajectories to form closed polygons. For scenes containing multiple coexisting objects, the cognitive contours of individual objects were annotated separately.
+
+- **Annotation quality control.** For regions with clear and consistent structural trends, polygon vertices were placed directly along the perceived contour trajectories. For locally ambiguous boundaries, such as subtle indentations and narrow gaps along sparse perimeters, the first author provided multiple candidate annotations reflecting alternative perceptual interpretations. All authors subsequently voted to determine the final contour with reference to the original image.
+
+- **Ground-truth generation.** Following iterative multi-scale inspection and vertex refinement, the polygon coordinates were exported in JSON format and subsequently rasterized into binary ground-truth contour maps.
+
+### Dataset Download
+
+The SPOCS dataset, including the original images and corresponding ground-truth contour maps, is available at:
+
+- [Download SPOCS Dataset (Google Drive)](https://drive.google.com/file/d/1eYzXQR8gnut6ZCfR00nkIkUsxd5vUt52/view?usp=sharing)
+
+## Robustness Evaluation
+
+To evaluate the robustness of cognitive contour detection under varying geometric conditions, five types of geometric transformations are applied to each original image in both the SOIS and SPOCS datasets.
 
 - **Rotation:** The rotation angle θ is sampled from [-180°, 180°] with an interval of 20°, excluding 0°.
-- **Uniform scaling:** The same scaling factor is used in the horizontal and vertical directions, i.e., sx = sy. The scaling factor is sampled from [0.5, 2.0] with an interval of 0.1, excluding 1.0.
-- **Non-uniform scaling:** sx and sy are independently sampled from [0.7, 1.5] with an interval of 0.1, excluding the cases where sx = sy.
-- **Combined transformation:** Rotation is first performed with θ ∈ [-45°, 45°] at an interval of 15°, excluding 0°; uniform or non-uniform scaling is then applied with sx, sy ∈ [0.8, 1.2] at an interval of 0.1.
+
+- **Uniform scaling:** The same scaling factor is applied in the horizontal and vertical directions, i.e., sx = sy. The scaling factor is sampled from [0.5, 2.0] with an interval of 0.1, excluding 1.0.
+
+- **Non-uniform scaling:** The horizontal and vertical scaling factors sx and sy are independently sampled from [0.7, 1.5] with an interval of 0.1, excluding cases where sx = sy.
+
+- **Combined rotation and scaling:** Rotation is first performed with θ sampled from [-45°, 45°] at an interval of 15°, excluding 0°, followed by uniform or non-uniform scaling with sx and sy sampled from [0.8, 1.2] at an interval of 0.1.
+
 - **Shearing:** The horizontal and vertical shearing factors hx and hy are sampled from (0, 0.4] with an interval of 0.05.
 
-The augmentation code is available in [augmentation.py](./augmentation.py).
-
+The data augmentation code is available in [augmentation.py](./augmentation.py).
